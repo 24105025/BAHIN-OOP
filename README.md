@@ -15,11 +15,11 @@ Bahin helps housemates and groups keep shared expenses and chores organized. It 
 
 - Frontend: HTML, CSS, and JavaScript classes.
 - Backend: Node.js serverless API.
-- Database: MySQL, with each household stored as JSON.
+- Database: MySQL, with each household stored as JSON using the schema in `database/schema.sql`.
 - The app saves a browser copy and syncs with MySQL when the API is configured. Browser storage provides a fallback when the database is unavailable.
 
 ## Deployment
 
-1. Create a MySQL database reachable by Vercel and run `schema.sql` on it. Vercel does not host MySQL databases.
-2. Import the repository into Vercel. No build command is required.
-3. Add `DATABASE_URL` in the Vercel project environment variables, using the format in `.env.example`, then redeploy.
+1. Create a MySQL database reachable by Vercel. Vercel does not host MySQL databases.
+2. Set `DATABASE_URL` in your shell using the format in `.env.example`, then run `npm run db:setup` to create the table.
+3. Import the repository into Vercel and add `DATABASE_URL` to the project's environment variables. No build command is required.
