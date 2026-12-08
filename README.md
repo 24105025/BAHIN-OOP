@@ -1,9 +1,25 @@
-# BAHIN-OOP
+# Bahin: Fair-Share Expense and Chore Manager
 
-Frontend: `public/index.html` (HTML + CSS + JavaScript classes). Backend: `api/house.js` (Node.js). Database: MySQL (`schema.sql`).
+Bahin helps housemates and groups keep shared expenses and chores organized. It is designed for students living in boarding houses or dorms, families, barkadas, and other groups that share costs. Members can record bills, see each person's fair share, and find a small set of payments to settle outstanding balances. A rotating chore list helps make household responsibilities visible and balanced.
 
-1. Create a MySQL database on a host Vercel can reach (Vercel does not host MySQL itself, e.g. Aiven, TiDB Cloud, Railway, Clever Cloud). Run `schema.sql` on it.
-2. Push this folder to GitHub, then import the repo in Vercel (no build command needed).
-3. In Vercel → Settings → Environment Variables, add `DATABASE_URL` (format in `.env.example`) and redeploy.
+## Features
 
-Each device gets its own house, saved in MySQL and mirrored in the browser, so the app still works offline or without a database. Payments and reminders are simulated.
+- Create a house and add members with roles.
+- Record expenses with a category, amount, payer, and participants.
+- Split expenses equally, by days present, by usage, or by custom weights.
+- Review member balances and suggested settlement payments.
+- Rotate weekly chores and review activity history, fairness, and monthly spending.
+- Demonstrate payment tracking and escalating reminders. Payments and notifications are simulated; Bahin does not move money or send messages.
+
+## Technology and Data
+
+- Frontend: HTML, CSS, and JavaScript classes.
+- Backend: Node.js serverless API.
+- Database: MySQL, with each household stored as JSON.
+- The app saves a browser copy and syncs with MySQL when the API is configured. Browser storage provides a fallback when the database is unavailable.
+
+## Deployment
+
+1. Create a MySQL database reachable by Vercel and run `schema.sql` on it. Vercel does not host MySQL databases.
+2. Import the repository into Vercel. No build command is required.
+3. Add `DATABASE_URL` in the Vercel project environment variables, using the format in `.env.example`, then redeploy.
