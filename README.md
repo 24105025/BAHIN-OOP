@@ -1,4 +1,4 @@
-# Bahin — deploy on Vercel
+# BAHIN-OOP
 
 Frontend: `public/index.html` (HTML + CSS + JavaScript classes). Backend: `api/house.js` (Node.js). Database: MySQL (`schema.sql`).
 
